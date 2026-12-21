@@ -4,7 +4,6 @@ using Carglass.TechnicalAssessment.Backend.DL.Repositories._Base.Interfaces;
 using Carglass.TechnicalAssessment.Backend.Dtos;
 using Carglass.TechnicalAssessment.Backend.Entities;
 using FluentValidation;
-using Microsoft.Extensions.Logging;
 
 namespace Carglass.TechnicalAssessment.Backend.BL;
 
@@ -13,7 +12,6 @@ internal class ClientAppService : IClientAppService
     private readonly IClientRepository _clientRepository;
     private readonly IMapper _mapper;
     private readonly IValidator<ClientDto> _clientValidator;
-    private readonly ILogger<ClientAppService> _logger;
 
     public ClientAppService(
         IClientRepository clientRepository,
@@ -42,7 +40,7 @@ internal class ClientAppService : IClientAppService
     {
         if (null != _clientRepository.GetById(clientDto.Id))
         {
-            throw new Exception("Ya existe un cliente con este Id");
+            throw new EntityConflictException("Ya existe un cliente con este Id");
         }
 
         ValidateDto(clientDto);
@@ -56,7 +54,7 @@ internal class ClientAppService : IClientAppService
     {
         if (null == _clientRepository.GetById(clientDto.Id))
         {
-            throw new Exception("No existe ningún cliente con este Id");
+            throw new EntityNotFoundException("No existe ningún cliente con este Id");
         }
 
         ValidateDto(clientDto);
@@ -70,7 +68,7 @@ internal class ClientAppService : IClientAppService
     {
         if (null == _clientRepository.GetById(clientDto.Id))
         {
-            throw new Exception("No existe ningún cliente con este Id");
+            throw new EntityNotFoundException("No existe ningún cliente con este Id");
         }
 
         var entity = _mapper.Map<Client>(clientDto);
@@ -83,7 +81,7 @@ internal class ClientAppService : IClientAppService
         if (validationResult.Errors.Any())
         {
             string toShowErrors = string.Join("; ", validationResult.Errors.Select(s => s.ErrorMessage));
-            throw new Exception($"El cliente especificado no cumple los requisitos de validación. Errores: '{toShowErrors}'");
+            throw new ValidationException("El cliente especificado no cumple los requisitos de validación.", validationResult.Errors);
         }
     }
 
