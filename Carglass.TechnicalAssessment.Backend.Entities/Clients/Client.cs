@@ -1,6 +1,8 @@
-﻿namespace Carglass.TechnicalAssessment.Backend.Entities;
+﻿using Carglass.TechnicalAssessment.Backend.Entities._Base;
 
-public class Client
+namespace Carglass.TechnicalAssessment.Backend.Entities;
+
+public class Client : IEntity
 {
     public int Id { get; set; }
     public string DocType { get; set; }
