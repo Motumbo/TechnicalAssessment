@@ -1,14 +1,12 @@
-﻿using Carglass.TechnicalAssessment.Backend.Entities;
+﻿using Carglass.TechnicalAssessment.Backend.DL.Repositories._Base.Interfaces;
+using Carglass.TechnicalAssessment.Backend.DL.Repositories.InMemory._Base;
+using Carglass.TechnicalAssessment.Backend.Entities;
 
 namespace Carglass.TechnicalAssessment.Backend.DL.Repositories;
 
-public class ClientIMRepository : ICrudRepository<Client>
+public class ClientIMRepository : InMemoryCrudRepository<Client>, IClientRepository
 {
-    private ICollection<Client> _clients;
-
-    public ClientIMRepository()
-    {
-        _clients = new HashSet<Client>()
+    public ClientIMRepository() : base(new[]
         {
             new Client()
             {
@@ -30,36 +28,11 @@ public class ClientIMRepository : ICrudRepository<Client>
                 FamilyName1 = "Tomas",
                 Phone = "111111111"
             }
-        };
-    }
+        })
+    { }
 
-    public IEnumerable<Client> GetAll()
+    public Client? GetByDocNum(string docNum)
     {
-        return _clients.ToList();
-    }
-
-    public Client? GetById(params object[] keyValues)
-    {
-        return _clients.SingleOrDefault(x => x.Id.Equals(keyValues[0]));
-    }
-
-    public void Create(Client item)
-    {
-        _clients.Add(item);
-    }
-
-    public void Update(Client item)
-    {
-        var toUpdateItem = _clients.Single(x => x.Id.Equals(item.Id));
-
-        _clients.Remove(toUpdateItem);
-        _clients.Add(item);
-    }
-
-    public void Delete(Client item)
-    {
-        var toDeleteItem = _clients.Single(x => x.Id.Equals(item.Id));
-
-        _clients.Remove(toDeleteItem);
+        return FindFirst(x => string.Equals(x.DocNum, docNum, StringComparison.OrdinalIgnoreCase));
     }
 }
