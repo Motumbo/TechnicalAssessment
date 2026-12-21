@@ -8,13 +8,20 @@ namespace Carglass.TechnicalAssessment.Backend.BL;
 
 internal class ClientAppService : IClientAppService
 {
-    private readonly ClientIMRepository theData;
+    private readonly ICrudRepository<Client> theData;
     private readonly IMapper magicalClassChanger;
     private readonly IValidator<ClientDto> allIsCorrectHere;
 
-    // TODO Implement
-    public ClientAppService()
-    { }
+    public ClientAppService(
+        ICrudRepository<Client> clientIMRepository,
+        IMapper mapper,
+        IValidator<ClientDto> validator
+    )
+    {
+        theData = clientIMRepository;
+        magicalClassChanger = mapper;
+        allIsCorrectHere = validator;
+    }
 
     public IEnumerable<ClientDto> GetAll()
     {
