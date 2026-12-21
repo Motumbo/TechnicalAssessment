@@ -19,6 +19,16 @@ public class ClientIMRepository : ICrudRepository<Client>
                 GivenName = "Enriqueta",
                 FamilyName1 = "Romani",
                 Phone = "668668668"
+            },
+            new Client()
+            {
+                Id = 2,
+                DocType = "nif",
+                DocNum = "22223344E",
+                Email = "mail@mail.com",
+                GivenName = "Guido",
+                FamilyName1 = "Tomas",
+                Phone = "111111111"
             }
         };
     }
