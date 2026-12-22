@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using Carglass.TechnicalAssessment.Backend.BL.Exceptions;
+using Carglass.TechnicalAssessment.Backend.BL._Base.Exceptions;
 using Carglass.TechnicalAssessment.Backend.DL.Repositories._Base.Interfaces;
 using Carglass.TechnicalAssessment.Backend.Dtos.Clients;
 using Carglass.TechnicalAssessment.Backend.Entities.Clients;
@@ -26,14 +26,14 @@ internal class ClientAppService : IClientAppService
 
     public IEnumerable<ClientDto> GetAll()
     {
-        var moneySpenders = _clientRepository.GetAll();
-        return _mapper.Map<IEnumerable<ClientDto>>(moneySpenders);
+        var clients = _clientRepository.GetAll();
+        return _mapper.Map<IEnumerable<ClientDto>>(clients);
     }
 
     public ClientDto GetById(params object[] keyValues)
     {
-        var theOne = _clientRepository.GetById(keyValues);
-        return _mapper.Map<ClientDto>(theOne);
+        var client = _clientRepository.GetById(keyValues);
+        return _mapper.Map<ClientDto>(client);
     }
 
     public void Create(ClientDto clientDto)

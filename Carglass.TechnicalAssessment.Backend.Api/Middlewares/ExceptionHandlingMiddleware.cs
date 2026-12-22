@@ -1,4 +1,4 @@
-﻿using Carglass.TechnicalAssessment.Backend.BL.Exceptions;
+﻿using Carglass.TechnicalAssessment.Backend.BL._Base.Exceptions;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 
