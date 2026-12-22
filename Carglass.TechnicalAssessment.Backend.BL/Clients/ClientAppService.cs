@@ -1,11 +1,11 @@
 ﻿using AutoMapper;
 using Carglass.TechnicalAssessment.Backend.BL.Exceptions;
 using Carglass.TechnicalAssessment.Backend.DL.Repositories._Base.Interfaces;
-using Carglass.TechnicalAssessment.Backend.Dtos;
-using Carglass.TechnicalAssessment.Backend.Entities;
+using Carglass.TechnicalAssessment.Backend.Dtos.Clients;
+using Carglass.TechnicalAssessment.Backend.Entities.Clients;
 using FluentValidation;
 
-namespace Carglass.TechnicalAssessment.Backend.BL;
+namespace Carglass.TechnicalAssessment.Backend.BL.Clients;
 
 internal class ClientAppService : IClientAppService
 {

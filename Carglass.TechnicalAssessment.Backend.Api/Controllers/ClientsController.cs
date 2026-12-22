@@ -1,5 +1,5 @@
-using Carglass.TechnicalAssessment.Backend.BL;
-using Carglass.TechnicalAssessment.Backend.Dtos;
+using Carglass.TechnicalAssessment.Backend.BL.Clients;
+using Carglass.TechnicalAssessment.Backend.Dtos.Clients;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Carglass.TechnicalAssessment.Backend.Api.Controllers;
@@ -14,6 +14,10 @@ public class ClientsController : ControllerBase
 {
     private readonly IClientAppService _clientAppService;
 
+    /// <summary>
+    /// Initializes a new instance of the ClientsController class.
+    /// </summary>
+    /// <param name="clientAppService">The client application service.</param>
     public ClientsController(IClientAppService clientAppService)
     {
         this._clientAppService = clientAppService;

@@ -1,4 +1,4 @@
-﻿using Carglass.TechnicalAssessment.Backend.Entities;
+﻿using Carglass.TechnicalAssessment.Backend.Entities.Clients;
 
 namespace Carglass.TechnicalAssessment.Backend.DL.Repositories._Base.Interfaces;
 

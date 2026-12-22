@@ -1,6 +1,6 @@
 ﻿using Autofac;
+using Carglass.TechnicalAssessment.Backend.Dtos.Clients;
 using FluentValidation;
-using System.Reflection;
 
 namespace Carglass.TechnicalAssessment.Backend.Dtos;
 

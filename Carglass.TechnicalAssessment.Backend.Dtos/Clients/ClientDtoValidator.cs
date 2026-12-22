@@ -1,14 +1,28 @@
 ﻿using FluentValidation;
 
-namespace Carglass.TechnicalAssessment.Backend.Dtos;
+namespace Carglass.TechnicalAssessment.Backend.Dtos.Clients;
 
+/// <summary>
+/// Validates the required fields and document rules for a client DTO.
+/// </summary>
 public class ClientDtoValidator : AbstractValidator<ClientDto>
 {
+    /// <summary>
+    /// Identifies the NIF document type.
+    /// </summary>
+    public const string NifDocType = "nif";
+
+    /// <summary>8 dígitos seguidos de 1 letra.</summary>
+    public const string NifPattern = @"^[0-9]{8}[A-Za-z]\z";
+
+    /// <summary>
+    /// Valida las propiedades de un objeto <see cref="ClientDto" />.
+    /// </summary>
     public ClientDtoValidator()
     {
         RuleFor(x => x.Id)
             .NotEqual(default(int))
-            .WithMessage("El Id del producto es necesario.");
+            .WithMessage("El Id del cliente es necesario.");
 
         RuleFor(x => x.DocType)
             .NotEmpty()
@@ -22,6 +36,11 @@ public class ClientDtoValidator : AbstractValidator<ClientDto>
             .MaximumLength(12)
             .WithMessage("El número de documento tiene una longitud máxima de 12 caracteres.");
 
+        RuleFor(x => x.DocNum)
+            .Matches(NifPattern)
+            .WithMessage("El número de documento no cumple el formato de NIF (8 dígitos y 1 letra).")
+            .When(x => IsNif(x.DocType) && !string.IsNullOrEmpty(x.DocNum));
+
         RuleFor(x => x.Email)
             .NotEmpty()
             .WithMessage("El email es necesario.")
@@ -30,4 +49,7 @@ public class ClientDtoValidator : AbstractValidator<ClientDto>
 
         // ... More validations (It is not necessary to create them)
     }
+
+    private static bool IsNif(string docType)
+    => string.Equals(docType?.Trim(), NifDocType, StringComparison.OrdinalIgnoreCase);
 }

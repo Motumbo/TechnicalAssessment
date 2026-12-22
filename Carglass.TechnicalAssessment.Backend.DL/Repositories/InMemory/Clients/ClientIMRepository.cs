@@ -1,8 +1,8 @@
 ﻿using Carglass.TechnicalAssessment.Backend.DL.Repositories._Base.Interfaces;
 using Carglass.TechnicalAssessment.Backend.DL.Repositories.InMemory._Base;
-using Carglass.TechnicalAssessment.Backend.Entities;
+using Carglass.TechnicalAssessment.Backend.Entities.Clients;
 
-namespace Carglass.TechnicalAssessment.Backend.DL.Repositories;
+namespace Carglass.TechnicalAssessment.Backend.DL.Repositories.InMemory.Clients;
 
 public class ClientIMRepository : InMemoryCrudRepository<Client>, IClientRepository
 {

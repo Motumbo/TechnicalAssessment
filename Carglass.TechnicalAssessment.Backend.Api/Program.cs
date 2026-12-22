@@ -1,7 +1,7 @@
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
 using Carglass.TechnicalAssessment.Backend.Api.Middlewares;
-using Carglass.TechnicalAssessment.Backend.Dtos;
+using Carglass.TechnicalAssessment.Backend.Dtos.Clients;
 using Microsoft.OpenApi.Models;
 using System.Reflection;
 
