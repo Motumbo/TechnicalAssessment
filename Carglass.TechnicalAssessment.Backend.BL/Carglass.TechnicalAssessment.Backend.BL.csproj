@@ -16,4 +16,8 @@
     <ProjectReference Include="..\Carglass.TechnicalAssessment.Backend.Entities\Carglass.TechnicalAssessment.Backend.Entities.csproj" />
   </ItemGroup>
 
+<ItemGroup>
+	<InternalsVisibleTo Include="Carglass.TechnicalAssessment.Backend.Tests" />
+</ItemGroup>
+
 </Project>

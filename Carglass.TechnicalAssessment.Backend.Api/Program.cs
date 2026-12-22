@@ -60,3 +60,7 @@ app.MapHealthChecks("/health");
 
 app.MapControllers();
 app.Run();
+
+// Expuesto para los tests de componente (WebApplicationFactory<Program>).
+public partial class Program
+{ }
