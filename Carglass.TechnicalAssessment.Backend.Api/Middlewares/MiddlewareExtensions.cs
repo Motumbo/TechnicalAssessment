@@ -12,4 +12,13 @@ public static class MiddlewareExtensions
     /// <returns>The application builder for chaining additional middleware.</returns>
     public static IApplicationBuilder UseExceptionHandling(this IApplicationBuilder app)
     => app.UseMiddleware<ExceptionHandlingMiddleware>();
+
+    /// <summary>
+    /// Adds request logging middleware to the application pipeline.
+    /// </summary>
+    /// <param name="app">The application builder.</param>
+    /// <returns>The application builder with request logging middleware added.</returns>
+    public static IApplicationBuilder UseRequestLogging(this IApplicationBuilder app)
+    => app.UseMiddleware<RequestLoggingMiddleware>();
+
 }

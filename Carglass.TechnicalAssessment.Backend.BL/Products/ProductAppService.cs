@@ -4,6 +4,7 @@ using Carglass.TechnicalAssessment.Backend.BL._Base.Interfaces;
 using Carglass.TechnicalAssessment.Backend.Dtos.Products;
 using Carglass.TechnicalAssessment.Backend.Entities.Products;
 using FluentValidation;
+using Microsoft.Extensions.Logging;
 
 namespace Carglass.TechnicalAssessment.Backend.BL.Products;
 
@@ -12,15 +13,18 @@ internal class ProductAppService : IProductAppService
     private readonly IProductRepository _productRepository;
     private readonly IMapper _mapper;
     private readonly IValidator<ProductDto> _productValidator;
+    private readonly ILogger<ProductAppService> _logger;
 
     public ProductAppService(
         IProductRepository productRepository,
         IMapper mapper,
-        IValidator<ProductDto> productValidator)
+        IValidator<ProductDto> productValidator,
+        ILogger<ProductAppService> logger)
     {
         _productRepository = productRepository;
         _mapper = mapper;
         _productValidator = productValidator;
+        _logger = logger;
     }
 
     public void Create(ProductDto productDto)
@@ -34,6 +38,7 @@ internal class ProductAppService : IProductAppService
 
         var product = _mapper.Map<Product>(productDto);
         _productRepository.Create(product);
+        _logger.LogInformation("Producto {ProductId} creado", product.Id);
     }
 
     public void Delete(ProductDto productDto)
@@ -42,6 +47,7 @@ internal class ProductAppService : IProductAppService
             ?? throw new EntityNotFoundException("No existe ningún producto con este Id");
 
         _productRepository.Delete(product);
+        _logger.LogInformation("Producto {ProductId} eliminado", product.Id);
     }
 
     public IEnumerable<ProductDto> GetAll()
@@ -58,15 +64,16 @@ internal class ProductAppService : IProductAppService
 
     public void Update(ProductDto productDto)
     {
+        ValidateDto(productDto);
+
         if (null == _productRepository.GetById(productDto.Id))
         {
             throw new EntityNotFoundException("No existe ningún producto con este Id");
         }
 
-        ValidateDto(productDto);
-
         var product = _mapper.Map<Product>(productDto);
         _productRepository.Update(product);
+        _logger.LogInformation("Producto {ProductId} actualizado", product.Id);
     }
 
     private void ValidateDto(ProductDto productDto)
