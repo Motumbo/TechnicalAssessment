@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using Carglass.TechnicalAssessment.Backend.BL._Base.Exceptions;
-using Carglass.TechnicalAssessment.Backend.DL.Repositories._Base.Interfaces;
+using Carglass.TechnicalAssessment.Backend.BL._Base.Interfaces;
 using Carglass.TechnicalAssessment.Backend.Dtos.Clients;
 using Carglass.TechnicalAssessment.Backend.Entities.Clients;
 using FluentValidation;
