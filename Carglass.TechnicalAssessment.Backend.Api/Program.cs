@@ -39,9 +39,6 @@ builder.Host.ConfigureContainer<ContainerBuilder>(containerBuilder =>
         .RegisterModule<Carglass.TechnicalAssessment.Backend.Dtos.Module>();
 });
 
-// Set up health checks
-builder.Services.AddHealthChecks();
-
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -56,8 +53,6 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection()
    .UseAuthorization();
-
-app.MapHealthChecks("/health");
 
 app.MapControllers();
 app.Run();

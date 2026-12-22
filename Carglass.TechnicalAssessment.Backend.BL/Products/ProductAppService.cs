@@ -64,12 +64,12 @@ internal class ProductAppService : IProductAppService
 
     public void Update(ProductDto productDto)
     {
+        ValidateDto(productDto);
+
         if (null == _productRepository.GetById(productDto.Id))
         {
             throw new EntityNotFoundException("No existe ningún producto con este Id");
         }
-
-        ValidateDto(productDto);
 
         var product = _mapper.Map<Product>(productDto);
         _productRepository.Update(product);

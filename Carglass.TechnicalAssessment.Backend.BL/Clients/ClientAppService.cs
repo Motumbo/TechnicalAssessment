@@ -42,12 +42,13 @@ internal class ClientAppService : IClientAppService
 
     public void Create(ClientDto clientDto)
     {
+        ValidateDto(clientDto);
+
         if (null != _clientRepository.GetById(clientDto.Id))
         {
             throw new EntityConflictException("Ya existe un cliente con este Id");
         }
 
-        ValidateDto(clientDto);
         EnsureDocNumIsUnique(clientDto);
 
         var entity = _mapper.Map<Client>(clientDto);
@@ -57,12 +58,13 @@ internal class ClientAppService : IClientAppService
 
     public void Update(ClientDto clientDto)
     {
+        ValidateDto(clientDto);
+
         if (null == _clientRepository.GetById(clientDto.Id))
         {
             throw new EntityNotFoundException("No existe ningún cliente con este Id");
         }
 
-        ValidateDto(clientDto);
         EnsureDocNumIsUnique(clientDto);
 
         var entity = _mapper.Map<Client>(clientDto);
@@ -85,9 +87,8 @@ internal class ClientAppService : IClientAppService
     private void ValidateDto(ClientDto item)
     {
         var validationResult = _clientValidator.Validate(item);
-        if (validationResult.Errors.Any())
+        if (!validationResult.IsValid)
         {
-            string toShowErrors = string.Join("; ", validationResult.Errors.Select(s => s.ErrorMessage));
             throw new ValidationException("El cliente especificado no cumple los requisitos de validación.", validationResult.Errors);
         }
     }
