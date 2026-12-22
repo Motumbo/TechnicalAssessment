@@ -1,6 +1,7 @@
 ﻿using Carglass.TechnicalAssessment.Backend.BL._Base.Exceptions;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
 
 namespace Carglass.TechnicalAssessment.Backend.Api.Middlewares;
 
@@ -62,7 +63,7 @@ public class ExceptionHandlingMiddleware
         }
 
         problem.Instance = context.Request.Path;
-        problem.Extensions["traceId"] = context.TraceIdentifier;
+        problem.Extensions["traceId"] = Activity.Current?.Id ?? context.TraceIdentifier;
 
         context.Response.StatusCode = problem.Status!.Value;
         context.Response.ContentType = "application/problem+json";
