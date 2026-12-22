@@ -1,4 +1,4 @@
-﻿using Carglass.TechnicalAssessment.Backend.BL.Exceptions;
+﻿using Carglass.TechnicalAssessment.Backend.BL._Base.Exceptions;
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 
@@ -13,12 +13,22 @@ public class ExceptionHandlingMiddleware
     private readonly RequestDelegate _next;
     private readonly ILogger<ExceptionHandlingMiddleware> _logger;
 
+    /// <summary>
+    /// Initializes a new instance of the ExceptionHandlingMiddleware class.
+    /// </summary>
+    /// <param name="next">The delegate representing the next middleware in the request pipeline.</param>
+    /// <param name="logger">The logger used to record exception information.</param>
     public ExceptionHandlingMiddleware(RequestDelegate next, ILogger<ExceptionHandlingMiddleware> logger)
     {
         _next = next;
         _logger = logger;
     }
 
+    /// <summary>
+    /// Invokes the next middleware in the pipeline and handles any exception raised during processing.
+    /// </summary>
+    /// <param name="context">The HTTP context for the current request.</param>
+    /// <returns>A task that represents the asynchronous middleware invocation.</returns>
     public async Task InvokeAsync(HttpContext context)
     {
         try

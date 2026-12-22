@@ -1,4 +1,4 @@
-﻿namespace Carglass.TechnicalAssessment.Backend.BL.Exceptions;
+﻿namespace Carglass.TechnicalAssessment.Backend.BL._Base.Exceptions;
 
 /// <summary>
 /// Error de negocio esperado. La capa de presentación lo traduce a un código HTTP 4xx.

@@ -1,4 +1,5 @@
-﻿using Carglass.TechnicalAssessment.Backend.Entities._Base;
+﻿using Carglass.TechnicalAssessment.Backend.DL.Repositories._Base.Interfaces;
+using Carglass.TechnicalAssessment.Backend.Entities._Base;
 
 namespace Carglass.TechnicalAssessment.Backend.DL.Repositories.InMemory._Base;
 
@@ -81,11 +82,8 @@ public abstract class InMemoryCrudRepository<TEntity> : ICrudRepository<TEntity>
 
         lock (_sync)
         {
-            var toUpdateItem = _items.FirstOrDefault(x => x.Id == item.Id);
-            if (toUpdateItem is null)
-            {
-                throw new InvalidOperationException($"No existe ningún elemento con Id {item.Id}.");
-            }
+            var toUpdateItem = _items.FirstOrDefault(x => x.Id == item.Id)
+                ?? throw new InvalidOperationException($"No existe ningún elemento con Id {item.Id}.");
 
             _items.Remove(toUpdateItem);
             _items.Add(item);
@@ -103,11 +101,8 @@ public abstract class InMemoryCrudRepository<TEntity> : ICrudRepository<TEntity>
 
         lock (_sync)
         {
-            var toDeleteItem = _items.SingleOrDefault(x => x.Id.Equals(item.Id));
-            if (toDeleteItem is null)
-            {
-                throw new InvalidOperationException($"No existe ningún elemento con Id {item.Id}.");
-            }
+            var toDeleteItem = _items.SingleOrDefault(x => x.Id.Equals(item.Id))
+                ?? throw new InvalidOperationException($"No existe ningún elemento con Id {item.Id}.");
 
             _items.Remove(toDeleteItem);
         }

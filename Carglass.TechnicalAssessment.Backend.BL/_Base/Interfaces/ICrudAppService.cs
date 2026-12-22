@@ -1,4 +1,4 @@
-﻿namespace Carglass.TechnicalAssessment.Backend.BL;
+﻿namespace Carglass.TechnicalAssessment.Backend.BL._Base.Interfaces;
 
 public interface ICrudAppService<TDto>
 {

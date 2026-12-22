@@ -1,6 +1,6 @@
 ﻿using Carglass.TechnicalAssessment.Backend.Entities._Base;
 
-namespace Carglass.TechnicalAssessment.Backend.Entities;
+namespace Carglass.TechnicalAssessment.Backend.Entities.Clients;
 
 public class Client : IEntity
 {
