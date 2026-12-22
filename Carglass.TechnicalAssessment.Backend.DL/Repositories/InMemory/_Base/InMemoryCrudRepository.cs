@@ -68,6 +68,7 @@ public abstract class InMemoryCrudRepository<TEntity> : ICrudRepository<TEntity>
                 throw new EntityConflictException($"Ya existe un elemento con Id {item.Id}.");
             }
 
+            EnsureCanSave(item);
             _items.Add(item);
         }
     }
@@ -86,6 +87,7 @@ public abstract class InMemoryCrudRepository<TEntity> : ICrudRepository<TEntity>
             var toUpdateItem = _items.FirstOrDefault(x => x.Id == item.Id)
                 ?? throw new EntityNotFoundException($"No existe ningún elemento con Id {item.Id}.");
 
+            EnsureCanSave(item);
             _items.Remove(toUpdateItem);
             _items.Add(item);
         }
@@ -120,4 +122,12 @@ public abstract class InMemoryCrudRepository<TEntity> : ICrudRepository<TEntity>
             return _items.FirstOrDefault(predicate);
         }
     }
+
+    /// <summary>
+    /// Comprueba las restricciones propias de la entidad antes de guardarla.
+    /// Se ejecuta dentro del lock, para que comprobar y guardar sea una sola operación.
+    /// </summary>
+    /// <param name="item">El elemento que se va a guardar.</param>
+    protected virtual void EnsureCanSave(TEntity item)
+    { }
 }

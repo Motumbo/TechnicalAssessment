@@ -1,4 +1,5 @@
-﻿using Carglass.TechnicalAssessment.Backend.BL._Base.Interfaces;
+﻿using Carglass.TechnicalAssessment.Backend.BL._Base.Exceptions;
+using Carglass.TechnicalAssessment.Backend.BL._Base.Interfaces;
 using Carglass.TechnicalAssessment.Backend.DL.Repositories.InMemory._Base;
 using Carglass.TechnicalAssessment.Backend.Entities.Clients;
 
@@ -34,5 +35,14 @@ public class ClientIMRepository : InMemoryCrudRepository<Client>, IClientReposit
     public Client? GetByDocNum(string docNum)
     {
         return FindFirst(x => string.Equals(x.DocNum, docNum, StringComparison.OrdinalIgnoreCase));
+    }
+
+    protected override void EnsureCanSave(Client item)
+    {
+        var clientWithSameDocNum = GetByDocNum(item.DocNum);
+        if (clientWithSameDocNum is not null && clientWithSameDocNum.Id != item.Id)
+        {
+            throw new EntityConflictException("Ya existe otro cliente con este número de documento");
+        }
     }
 }
