@@ -1,4 +1,5 @@
-﻿using Carglass.TechnicalAssessment.Backend.DL.Repositories._Base.Interfaces;
+﻿using Carglass.TechnicalAssessment.Backend.BL._Base.Exceptions;
+using Carglass.TechnicalAssessment.Backend.BL._Base.Interfaces;
 using Carglass.TechnicalAssessment.Backend.Entities._Base;
 
 namespace Carglass.TechnicalAssessment.Backend.DL.Repositories.InMemory._Base;
@@ -54,7 +55,7 @@ public abstract class InMemoryCrudRepository<TEntity> : ICrudRepository<TEntity>
     /// Adds a new entity to the repository.
     /// </summary>
     /// <param name="item">The entity to add.</param>
-    /// <exception cref="InvalidOperationException">An entity with the specified ID already exists.</exception>
+    /// <exception cref="EntityConflictException">An entity with the specified ID already exists.</exception>
     public void Create(TEntity item)
     {
         ArgumentNullException.ThrowIfNull(item);
@@ -64,7 +65,7 @@ public abstract class InMemoryCrudRepository<TEntity> : ICrudRepository<TEntity>
             var toCreateItem = _items.FirstOrDefault(x => x.Id == item.Id);
             if (toCreateItem is not null)
             {
-                throw new InvalidOperationException($"Ya existe un elemento con Id {item.Id}.");
+                throw new EntityConflictException($"Ya existe un elemento con Id {item.Id}.");
             }
 
             _items.Add(item);
@@ -75,7 +76,7 @@ public abstract class InMemoryCrudRepository<TEntity> : ICrudRepository<TEntity>
     /// Updates an existing item in the repository.     
     /// </summary>
     /// <param name="item">The item to update.</param>
-    /// <exception cref="InvalidOperationException">No item exists with the specified identifier.</exception>
+    /// <exception cref="EntityNotFoundException">No item exists with the specified identifier.</exception>
     public void Update(TEntity item)
     {
         ArgumentNullException.ThrowIfNull(item);
@@ -83,7 +84,7 @@ public abstract class InMemoryCrudRepository<TEntity> : ICrudRepository<TEntity>
         lock (_sync)
         {
             var toUpdateItem = _items.FirstOrDefault(x => x.Id == item.Id)
-                ?? throw new InvalidOperationException($"No existe ningún elemento con Id {item.Id}.");
+                ?? throw new EntityNotFoundException($"No existe ningún elemento con Id {item.Id}.");
 
             _items.Remove(toUpdateItem);
             _items.Add(item);
@@ -94,7 +95,7 @@ public abstract class InMemoryCrudRepository<TEntity> : ICrudRepository<TEntity>
     /// Elimina un elemento del repositorio.
     /// </summary>
     /// <param name="item">El elemento a eliminar.</param>
-    /// <exception cref="InvalidOperationException">No item exists with the specified identifier.</exception>
+    /// <exception cref="EntityNotFoundException">No item exists with the specified identifier.</exception>
     public void Delete(TEntity item)
     {
         ArgumentNullException.ThrowIfNull(item);
@@ -102,7 +103,7 @@ public abstract class InMemoryCrudRepository<TEntity> : ICrudRepository<TEntity>
         lock (_sync)
         {
             var toDeleteItem = _items.SingleOrDefault(x => x.Id.Equals(item.Id))
-                ?? throw new InvalidOperationException($"No existe ningún elemento con Id {item.Id}.");
+                ?? throw new EntityNotFoundException($"No existe ningún elemento con Id {item.Id}.");
 
             _items.Remove(toDeleteItem);
         }

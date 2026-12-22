@@ -1,4 +1,4 @@
-﻿namespace Carglass.TechnicalAssessment.Backend.DL.Repositories._Base.Interfaces;
+﻿namespace Carglass.TechnicalAssessment.Backend.BL._Base.Interfaces;
 
 public interface ICrudRepository<TEntity>
 {

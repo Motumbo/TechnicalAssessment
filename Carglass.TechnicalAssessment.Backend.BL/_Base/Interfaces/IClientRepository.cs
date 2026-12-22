@@ -1,6 +1,6 @@
 ﻿using Carglass.TechnicalAssessment.Backend.Entities.Clients;
 
-namespace Carglass.TechnicalAssessment.Backend.DL.Repositories._Base.Interfaces;
+namespace Carglass.TechnicalAssessment.Backend.BL._Base.Interfaces;
 
 public interface IClientRepository : ICrudRepository<Client>
 {

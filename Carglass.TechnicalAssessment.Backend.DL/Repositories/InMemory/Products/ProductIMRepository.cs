@@ -1,4 +1,4 @@
-﻿using Carglass.TechnicalAssessment.Backend.DL.Repositories._Base.Interfaces;
+﻿using Carglass.TechnicalAssessment.Backend.BL._Base.Interfaces;
 using Carglass.TechnicalAssessment.Backend.DL.Repositories.InMemory._Base;
 using Carglass.TechnicalAssessment.Backend.Entities.Products;
 
